@@ -576,3 +576,42 @@ async def get_audio(
         headers=headers,
         media_type="audio/mpeg",
     )
+
+
+RADIO_HLS_STREAMS = {
+    "zing_bolero": "https://vnno-ne-3-tf-multi-playlist-zmp3.zmdcdn.me/BJ7DyJjfG_E/zhls/playback-realtime/audio/5bace800d4453d1b6454/audio.m3u8",
+}
+
+
+async def _stream_live_hls_mp3(hls_url: str):
+    ff_cmd = [
+        "ffmpeg", "-loglevel", "error",
+        "-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "5",
+        "-rw_timeout", "15000000",
+        "-i", hls_url,
+        "-vn", "-acodec", "libmp3lame",
+        "-b:a", MP3_BITRATE,
+        "-ar", "44100", "-ac", "2",
+        "-f", "mp3", "pipe:1",
+    ]
+    ff_proc = await asyncio.create_subprocess_exec(
+        *ff_cmd,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    try:
+        while True:
+            chunk = await ff_proc.stdout.read(16384)
+            if not chunk:
+                break
+            yield chunk
+    finally:
+        await _terminate_proc(ff_proc)
+
+
+@app.get("/radio/{channel}.mp3")
+async def stream_radio(channel: str):
+    hls_url = RADIO_HLS_STREAMS.get(channel)
+    if not hls_url:
+        raise HTTPException(status_code=404, detail="Unknown radio channel")
+    return StreamingResponse(_stream_live_hls_mp3(hls_url), media_type="audio/mpeg")
