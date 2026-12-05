@@ -601,8 +601,9 @@ async def _stream_live_hls_mp3(hls_url: str):
         "-rw_timeout", "15000000",
         "-i", hls_url,
         "-vn", "-acodec", "libmp3lame",
-        "-b:a", MP3_BITRATE,
-        "-ar", "44100", "-ac", "2",
+        "-b:a", "96k",
+        "-ar", "24000", "-ac", "1",
+        "-af", "volume=0.75",
         "-f", "mp3", "pipe:1",
     ]
     ff_proc = await asyncio.create_subprocess_exec(
