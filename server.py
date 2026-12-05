@@ -580,6 +580,12 @@ async def get_audio(
 
 RADIO_HLS_STREAMS = {
     "zing_bolero": "https://vnno-ne-3-tf-multi-playlist-zmp3.zmdcdn.me/BJ7DyJjfG_E/zhls/playback-realtime/audio/5bace800d4453d1b6454/audio.m3u8",
+    "vov1": "https://str.vov.gov.vn/vovlive/vov1vov5Vietnamese.sdp_aac/playlist.m3u8",
+    "vov2": "https://str.vov.gov.vn/vovlive/vov2.sdp_aac/playlist.m3u8",
+    "vov3": "https://str.vov.gov.vn/vovlive/vov3.sdp_aac/playlist.m3u8",
+    "vov5": "https://str.vov.gov.vn/vovlive/vov5.sdp_aac/playlist.m3u8",
+    "vovgthn": "https://str.vov.gov.vn/vovlive/vovGTHN.sdp_aac/playlist.m3u8",
+    "vovgthcm": "https://str.vov.gov.vn/vovlive/vovGTHCM.sdp_aac/playlist.m3u8",
 }
 
 
