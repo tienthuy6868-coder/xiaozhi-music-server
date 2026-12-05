@@ -586,6 +586,11 @@ RADIO_HLS_STREAMS = {
     "vov5": "https://str.vov.gov.vn/vovlive/vov5.sdp_aac/playlist.m3u8",
     "vovgthn": "https://str.vov.gov.vn/vovlive/vovGTHN.sdp_aac/playlist.m3u8",
     "vovgthcm": "https://str.vov.gov.vn/vovlive/vovGTHCM.sdp_aac/playlist.m3u8",
+    "cai_luong": "https://stream.zeno.fm/0trm6wrnga0uv",
+    "mien_tay": "https://stream.zeno.fm/pmagmhzfy38uv",
+    "saigoner": "https://stream.zeno.fm/5cyfrgpebkhvv",
+    "nhac_remix": "https://stream.zeno.fm/38paz80m268uv",
+    "lofi_chill": "https://stream.zeno.fm/0r0xa792kwzuv",
 }
 
 
